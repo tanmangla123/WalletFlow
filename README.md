@@ -28,17 +28,6 @@ A full-stack simulated digital wallet application built using Flask and MySQL. I
 ### Wallet Dashboard
 ![Dashboard](screenshots/dashboard.png)
 
-### Money Transfer
-![Transfer](screenshots/transfer.png)
-
-### Transaction History
-![Transactions](screenshots/transactions.png)
-
-### Transaction Details
-![Transaction Details](screenshots/transaction-details.png)
-
-### Transfer Confirmation
-![Transfer Success](screenshots/transfer-success.png)
 
 ## Run Locally
 
