@@ -1,6 +1,6 @@
 # WalletFlow
 
-A full-stack simulated digital wallet application built using Flask and MySQL.
+A full-stack simulated digital wallet application built using Flask and MySQL. It demonstrates user authentication, wallet balance management, simulated transfers, and transaction tracking.
 
 ## Tech Stack
 - **Backend:** Python, Flask
@@ -20,6 +20,26 @@ A full-stack simulated digital wallet application built using Flask and MySQL.
 - Duplicate transaction prevention
 - Form validation and CSRF protection
 
+## Screenshots
+
+### Login & Registration
+![Login](screenshots/login.png)
+
+### Wallet Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Money Transfer
+![Transfer](screenshots/transfer.png)
+
+### Transaction History
+![Transactions](screenshots/transactions.png)
+
+### Transaction Details
+![Transaction Details](screenshots/transaction-details.png)
+
+### Transfer Confirmation
+![Transfer Success](screenshots/transfer-success.png)
+
 ## Run Locally
 
 ```bash
@@ -29,7 +49,7 @@ cd WalletFlow
 python -m venv venv
 ```
 
-Activate the environment and install dependencies:
+Activate the virtual environment and install dependencies:
 
 ```bash
 pip install -r requirements.txt
@@ -48,11 +68,3 @@ python -m pytest -v
 ```
 
 **Note:** WalletFlow is an educational simulation. It does not process real payments or connect to banking services.
-
-## Screenshots
-
-### Login & Registration
-![Login](screenshots/login.png)
-
-### Wallet Dashboard
-![Dashboard](screenshots/dashboard.png)
