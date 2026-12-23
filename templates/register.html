@@ -1,0 +1,102 @@
+
+{% extends "base.html" %}
+
+{% block title %}Create Account | WalletFlow{% endblock %}
+
+{% block content %}
+
+<div class="min-h-[65vh] flex items-center justify-center py-8">
+
+    <div class="max-w-xl w-full bg-white border border-slate-200 rounded-3xl shadow-sm p-7 md:p-10">
+
+        <div class="text-center mb-8">
+
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-700 text-white flex items-center justify-center text-2xl font-bold">
+                W
+            </div>
+
+            <p class="text-emerald-700 font-semibold text-sm uppercase tracking-wider mt-6">
+                Join WalletFlow
+            </p>
+
+            <h1 class="text-3xl font-bold mt-2">
+                Create your account
+            </h1>
+
+            <p class="text-slate-500 mt-2">
+                Set up your digital wallet in a few simple steps.
+            </p>
+
+        </div>
+
+        <form method="POST" class="space-y-5">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div>
+                <label class="block text-sm font-semibold mb-2">
+                    Full name
+                </label>
+
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Enter your name"
+                    autocomplete="name"
+                    required
+                    class="w-full px-4 py-3.5 rounded-xl border border-slate-200 bg-slate-50 outline-none focus:bg-white focus:ring-2 focus:ring-emerald-600"
+                >
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold mb-2">
+                    Email address
+                </label>
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                    class="w-full px-4 py-3.5 rounded-xl border border-slate-200 bg-slate-50 outline-none focus:bg-white focus:ring-2 focus:ring-emerald-600"
+                >
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold mb-2">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Create a password (minimum 8 characters)"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required
+                    class="w-full px-4 py-3.5 rounded-xl border border-slate-200 bg-slate-50 outline-none focus:bg-white focus:ring-2 focus:ring-emerald-600"
+                >
+            </div>
+
+            <button type="submit"
+                class="primary-btn w-full text-white font-semibold py-3.5 rounded-xl">
+                Create Account →
+            </button>
+
+        </form>
+
+        <p class="text-center text-sm text-slate-500 mt-7">
+            Already have an account?
+            <a href="{{ url_for('auth.login') }}"
+               class="text-emerald-700 font-semibold hover:underline">
+                Sign in
+            </a>
+        </p>
+
+        <p class="text-center text-xs text-slate-400 mt-6">
+            WalletFlow is an educational simulated wallet platform.
+        </p>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,199 @@
+
+{% extends "base.html" %}
+
+{% block title %}Overview | WalletFlow{% endblock %}
+
+{% block content %}
+
+<div class="flex flex-wrap justify-between items-center gap-4 mb-8">
+    <div>
+        <p class="text-sm text-emerald-700 font-semibold uppercase tracking-wider">
+            Account overview
+        </p>
+        <h1 class="text-3xl font-bold mt-2">
+            Hello, {{ user.name }}!
+        </h1>
+        <p class="text-slate-500 mt-2">
+            Here's what's happening with your wallet today.
+        </p>
+    </div>
+
+    <div class="bg-emerald-50 border border-emerald-100 px-4 py-2 rounded-xl text-sm text-emerald-800">
+        ● Account Active
+    </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+    <!-- Balance card -->
+    <div class="lg:col-span-2 bg-gradient-to-br from-emerald-800 to-teal-700 text-white rounded-3xl p-7 md:p-9 shadow-lg">
+
+        <div class="flex justify-between items-start">
+            <div>
+                <p class="text-emerald-100 text-sm">Available balance</p>
+                <h2 class="text-4xl md:text-5xl font-bold mt-4">
+                    ₹{{ "%.2f"|format(wallet.balance) }}
+                </h2>
+            </div>
+
+            <div class="bg-white/15 rounded-xl p-3">
+                <span class="text-2xl">₹</span>
+            </div>
+        </div>
+
+        <div class="mt-9 pt-5 border-t border-white/20 flex justify-between items-center gap-3">
+            <div>
+                <p class="text-emerald-100 text-xs">ACCOUNT HOLDER</p>
+                <p class="font-semibold mt-1">{{ user.name }}</p>
+            </div>
+
+            <div class="text-right">
+                <p class="text-emerald-100 text-xs">WALLET ID</p>
+                <p class="font-semibold mt-1">WF-{{ "%05d"|format(wallet.id) }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick actions -->
+    <div class="soft-card p-6">
+        <h2 class="font-bold text-lg mb-5">Quick Actions</h2>
+
+        <div class="space-y-3">
+
+            <a href="{{ url_for('wallet.add_money') }}"
+               class="flex items-center gap-4 p-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 transition">
+                <div class="w-11 h-11 bg-emerald-700 text-white rounded-xl flex items-center justify-center text-xl">+</div>
+                <div>
+                    <p class="font-semibold">Add Money</p>
+                    <p class="text-xs text-slate-500">Simulated deposit</p>
+                </div>
+            </a>
+
+            <a href="{{ url_for('wallet.transfer') }}"
+               class="flex items-center gap-4 p-4 rounded-xl bg-blue-50 hover:bg-blue-100 transition">
+                <div class="w-11 h-11 bg-blue-700 text-white rounded-xl flex items-center justify-center">↗</div>
+                <div>
+                    <p class="font-semibold">Transfer Money</p>
+                    <p class="text-xs text-slate-500">Send to another user</p>
+                </div>
+            </a>
+
+            <a href="{{ url_for('transactions.history') }}"
+               class="flex items-center gap-4 p-4 rounded-xl bg-slate-100 hover:bg-slate-200 transition">
+                <div class="w-11 h-11 bg-slate-700 text-white rounded-xl flex items-center justify-center">≡</div>
+                <div>
+                    <p class="font-semibold">Transaction History</p>
+                    <p class="text-xs text-slate-500">View all activity</p>
+                </div>
+            </a>
+
+        </div>
+    </div>
+</div>
+
+<!-- Statistics -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-7">
+
+    <div class="soft-card p-6">
+        <div class="flex justify-between items-center">
+            <p class="text-slate-500 text-sm">Total Deposits</p>
+            <span class="text-emerald-700 bg-emerald-50 rounded-lg p-2">↓</span>
+        </div>
+        <h3 class="text-2xl font-bold mt-4 text-emerald-700">
+            ₹{{ "%.2f"|format(total_deposits) }}
+        </h3>
+    </div>
+
+    <div class="soft-card p-6">
+        <div class="flex justify-between items-center">
+            <p class="text-slate-500 text-sm">Money Sent</p>
+            <span class="text-orange-700 bg-orange-50 rounded-lg p-2">↑</span>
+        </div>
+        <h3 class="text-2xl font-bold mt-4 text-orange-700">
+            ₹{{ "%.2f"|format(total_sent) }}
+        </h3>
+    </div>
+
+    <div class="soft-card p-6">
+        <div class="flex justify-between items-center">
+            <p class="text-slate-500 text-sm">Money Received</p>
+            <span class="text-blue-700 bg-blue-50 rounded-lg p-2">↓</span>
+        </div>
+        <h3 class="text-2xl font-bold mt-4 text-blue-700">
+            ₹{{ "%.2f"|format(total_received) }}
+        </h3>
+    </div>
+
+</div>
+
+<!-- Recent activity -->
+<div class="soft-card mt-8 overflow-hidden">
+
+    <div class="p-6 border-b border-slate-100 flex justify-between items-center">
+        <div>
+            <h2 class="text-xl font-bold">Recent Activity</h2>
+            <p class="text-sm text-slate-500 mt-1">Your latest wallet transactions</p>
+        </div>
+
+        <a href="{{ url_for('transactions.history') }}"
+           class="text-emerald-700 font-semibold text-sm hover:underline">
+            View all →
+        </a>
+    </div>
+
+    <div class="overflow-x-auto">
+        <table class="w-full text-left min-w-[600px]">
+            <thead class="bg-slate-50 text-slate-500 text-xs uppercase">
+                <tr>
+                    <th class="px-6 py-4">Transaction</th>
+                    <th class="px-6 py-4">Reference</th>
+                    <th class="px-6 py-4">Date</th>
+                    <th class="px-6 py-4 text-right">Amount</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for t in recent_transactions %}
+                <tr class="border-t border-slate-100 hover:bg-slate-50">
+
+                    <td class="px-6 py-5">
+                        {% if t.transaction_type == 'DEPOSIT' %}
+                            <span class="font-semibold text-emerald-700">Deposit</span>
+                        {% elif t.sender_wallet_id == wallet.id %}
+                            <span class="font-semibold text-orange-700">Transfer Sent</span>
+                        {% else %}
+                            <span class="font-semibold text-blue-700">Transfer Received</span>
+                        {% endif %}
+                    </td>
+
+                    <td class="px-6 py-5 text-xs text-slate-500">
+                        {{ t.reference[:12] }}...
+                    </td>
+
+                    <td class="px-6 py-5 text-sm text-slate-500">
+                        {{ t.created_at.strftime("%d %b %Y") }}
+                    </td>
+
+                    <td class="px-6 py-5 text-right font-bold">
+                        {% if t.transaction_type == 'DEPOSIT' or t.receiver_wallet_id == wallet.id %}
+                            <span class="text-emerald-700">+₹{{ "%.2f"|format(t.amount) }}</span>
+                        {% else %}
+                            <span class="text-orange-700">−₹{{ "%.2f"|format(t.amount) }}</span>
+                        {% endif %}
+                    </td>
+
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="4" class="p-10 text-center text-slate-400">
+                        No transactions yet. Start with a simulated deposit.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

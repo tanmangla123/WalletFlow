@@ -1,0 +1,69 @@
+
+{% extends "base.html" %}
+{% block title %}Add Money | WalletFlow{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto">
+
+    <a href="{{ url_for('dashboard.dashboard') }}"
+       class="text-sm text-emerald-700 font-semibold hover:underline">
+        ← Back to Dashboard
+    </a>
+
+    <div class="mt-6 mb-7">
+        <p class="text-emerald-700 font-semibold text-sm uppercase tracking-wider">
+            Wallet Management
+        </p>
+        <h1 class="text-3xl font-bold mt-2">Add Money</h1>
+        <p class="text-slate-500 mt-2">
+            Add simulated funds to your WalletFlow account.
+        </p>
+    </div>
+
+    <div class="soft-card p-7 md:p-9">
+
+        <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-5 mb-7">
+            <p class="text-sm text-emerald-800">Current wallet balance</p>
+            <h2 class="text-3xl font-bold text-emerald-800 mt-2">
+                ₹{{ "%.2f"|format(wallet.balance) if wallet else "0.00" }}
+            </h2>
+        </div>
+
+        <form method="POST" class="space-y-6">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div>
+                <label class="block text-sm font-semibold mb-2">
+                    Amount to add (₹)
+                </label>
+
+
+                <input
+                    type="number"
+                    name="amount"
+                    min="0.01"
+                    max="100000"
+                    step="0.01"
+                    placeholder="Enter amount"
+                    required
+                    class="w-full border border-slate-200 rounded-xl px-4 py-4 text-lg outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent"
+                >
+
+                <p class="text-xs text-slate-400 mt-2">
+                    Maximum simulated deposit: ₹1,00,000
+                </p>
+            </div>
+
+            <div class="bg-blue-50 border border-blue-100 rounded-xl p-4 text-sm text-blue-800">
+                <strong>Demo mode:</strong> This action creates simulated wallet funds.
+                No real bank account or payment method is involved.
+            </div>
+
+            <button type="submit"
+                class="primary-btn w-full text-white font-semibold py-4 rounded-xl">
+                Confirm Deposit →
+            </button>
+
+        </form>
+    </div>
+</div>
+{% endblock %}
