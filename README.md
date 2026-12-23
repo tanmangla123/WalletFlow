@@ -48,3 +48,11 @@ python -m pytest -v
 ```
 
 **Note:** WalletFlow is an educational simulation. It does not process real payments or connect to banking services.
+
+## Screenshots
+
+### Login & Registration
+![Login](screenshots/login.png)
+
+### Wallet Dashboard
+![Dashboard](screenshots/dashboard.png)
